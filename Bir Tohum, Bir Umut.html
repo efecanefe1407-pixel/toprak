@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bir Tohum, Bir Umut</title>
+<style>
+:root{--bg:#f6f8f1;--card:#fff;--tx:#23301f;--mut:#667560;--g:#4f8a3c;--g2:#e3efd9;--bd:#d9e3cf;--w:#2f7fb8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b12;--card:#1e281b;--tx:#e9f0e4;--mut:#9aa994;--g:#7dc462;--g2:#27361f;--bd:#33442c;--w:#6bb4e6}}
+:root[data-theme="dark"]{--bg:#141b12;--card:#1e281b;--tx:#e9f0e4;--mut:#9aa994;--g:#7dc462;--g2:#27361f;--bd:#33442c;--w:#6bb4e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:0 18px 48px}
+.hero{text-align:center;padding:40px 0 24px}
+.seed{font-size:64px;line-height:1}
+h1{font-size:34px;margin:12px 0 6px;color:var(--g)}
+.hero p{color:var(--mut);margin:0 auto;max-width:440px;font-size:17px}
+.btn{display:inline-block;margin-top:18px;background:var(--g);color:#fff;border:0;padding:12px 24px;border-radius:999px;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+:root:not([data-theme="light"]) .btn{color:#10200b}
+h2{font-size:22px;margin:34px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g2);color:var(--g);display:grid;place-items:center;font-weight:bold}
+.step b{display:block}.step span{color:var(--mut);font-size:15px}
+.status{text-align:center}
+.big{font-size:44px;font-weight:bold;color:var(--g)}
+.due{background:var(--g2);border:1px solid var(--g);border-radius:12px;padding:12px;margin:12px 0;font-weight:bold}
+.ok{color:var(--mut);margin:12px 0}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.water{background:var(--w);color:#fff}
+.log{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--bd);font-size:15px}
+.log:first-child{border-top:0}
+.log small{color:var(--mut);display:block}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;margin-top:14px}
+.hidden{display:none}
+.foot{text-align:center;color:var(--mut);margin-top:36px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="seed">🌱</div>
+  <h1>Bir Tohum, Bir Umut</h1>
+  <p>Geçmiş olsun. Bu tohum, iyileşme yolculuğunda sana eşlik edecek. Onu büyüttükçe sen de güçleneceksin.</p>
+  <a class="btn" href="#gunluk">Günlüğüme Başla</a>
+</section>
+
+<h2>Tohumunu Nasıl Ekersin?</h2>
+<div class="card step"><div class="n">1</div><div><b>Saksı hazırla</b><span>Altında delik olan bir saksı veya kap seç, içini yaklaşık üçte ikisine kadar toprakla doldur.</span></div></div>
+<div class="card step"><div class="n">2</div><div><b>Tohumu ek</b><span>Toprakta parmak ucu kadar (1–2 cm) bir çukur aç, tohumu bırak ve üzerini hafifçe kapat.</span></div></div>
+<div class="card step"><div class="n">3</div><div><b>İlk sulama</b><span>Toprağı yavaşça ve az az sula. Nemli olsun ama su birikmesin.</span></div></div>
+<div class="card step"><div class="n">4</div><div><b>Işık ve sabır</b><span>Aydınlık bir pencere kenarına koy, doğrudan öğle güneşinden koru. Filizlenmesi bir iki hafta sürebilir; acele yok.</span></div></div>
+<div class="card step"><div class="n">5</div><div><b>Her gün bir bak</b><span>Toprağın üstü kuruduysa sula. Aşağıdaki günlük sana ne zaman sulayacağını hatırlatır.</span></div></div>
+
+<h2 id="gunluk">🌿 Tohumumun Günlüğü</h2>
+<div id="app"></div>
+
+<p class="foot">Bir tohum, bir umut. Sen de her gün biraz daha güçlüsün. 💚</p>
+</main>
+<script>
+var KEY='tohum-gunlugu-v1',S=null;
+function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):null}catch(e){S=null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ds(d){var m=d.getMonth()+1,g=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(g<10?'0':'')+g}
+function today(){return ds(new Date())}
+function diff(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+function fmt(k){return new Date(k+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var STAGES=['Henüz toprakta','Filizlendi','İlk yaprak çıktı','Büyüyor','Çiçek/meyve verdi'];
+function start(){
+  var n=document.getElementById('nm').value.trim();
+  S={name:n,start:today(),every:+document.getElementById('ev').value,days:{}};save();render();
+}
+function lastWater(){var l=null;Object.keys(S.days).sort().forEach(function(k){if(S.days[k].w)l=k});return l}
+function water(){var t=today();S.days[t]=S.days[t]||{};S.days[t].w=true;save();render()}
+function saveNote(){
+  var t=today();S.days[t]=S.days[t]||{};
+  S.days[t].note=document.getElementById('nt').value.trim();
+  S.days[t].stage=+document.getElementById('sg').value;
+  save();render();
+}
+function reset(){if(confirm('Tüm günlük silinecek. Emin misin?')){S=null;try{localStorage.removeItem(KEY)}catch(e){}render()}}
+function render(){
+  var a=document.getElementById('app');
+  if(!S){
+    a.innerHTML='<div class="card"><label>Adın (isteğe bağlı)</label><input id="nm" placeholder="Adın">'+
+    '<label>Kaç günde bir sulamak istersin?</label><select id="ev"><option value="1">Her gün</option><option value="2" selected>2 günde bir</option><option value="3">3 günde bir</option><option value="7">Haftada bir</option></select>'+
+    '<button class="btn" style="width:100%" onclick="start()">Tohumumu ektim 🌱</button></div>';return;
+  }
+  var t=today(),day=diff(S.start,t)+1,lw=lastWater(),since=lw===null?null:diff(lw,t);
+  var due=lw===null||since>=S.every,tw=S.days[t]&&S.days[t].w;
+  var cnt=Object.keys(S.days).filter(function(k){return S.days[k].w}).length;
+  var td=S.days[t]||{};
+  var h='<div class="card status"><div>'+(S.name?esc(S.name)+', t':'T')+'ohumunun</div><div class="big">'+day+'. günü</div><div class="ok">Toplam '+cnt+' kez sulandı 💧</div>';
+  if(tw)h+='<div class="ok">✅ Bugün sulandı, harikasın!</div>';
+  else if(due)h+='<div class="due">💧 Bugün sulama günü! Tohumun seni bekliyor.</div>';
+  else h+='<div class="ok">Bir sonraki sulama: '+(S.every-since)+' gün sonra</div>';
+  if(!tw)h+='<button class="btn water" onclick="water()">Sulandı 💧</button>';
+  h+='</div><div class="card"><label>Bugün tohumun nasıl?</label><select id="sg">';
+  STAGES.forEach(function(s,i){h+='<option value="'+i+'"'+(td.stage===i?' selected':'')+'>'+s+'</option>'});
+  h+='</select><label>Bugünkü notun</label><textarea id="nt" rows="3" placeholder="Bugün ne hissettin, tohumda ne değişti?">'+esc(td.note||'')+'</textarea><button class="btn" style="width:100%" onclick="saveNote()">Günlüğe kaydet</button></div>';
+  var ks=Object.keys(S.days).sort().reverse();
+  if(ks.length){h+='<div class="card">';ks.forEach(function(k){var d=S.days[k];
+    h+='<div class="log"><div>'+(d.w?'💧':'📝')+'</div><div><b>'+fmt(k)+'</b>'+(d.stage!=null?' · '+STAGES[d.stage]:'')+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</div></div>'});h+='</div>'}
+  h+='<div style="text-align:center"><button class="link" onclick="reset()">Günlüğü sıfırla</button></div>';
+  a.innerHTML=h;
+}
+load();render();
+</script>
+</body>
+</html>
